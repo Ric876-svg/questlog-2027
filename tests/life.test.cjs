@@ -1,0 +1,8 @@
+const assert=require('node:assert/strict'),L=require('../dist/life-core.js'),C=require('../dist/core.js');
+const life=L.fresh(),day='2027-01-04';assert.equal(L.trainingFor(life,day).type,'push');assert.equal(L.trainingFor(life,C.addDays(day,1)).type,'legs');assert.equal(L.trainingFor(life,C.addDays(day,3)).type,'pull');
+const b={id:'b1',date:day,title:'Cisco',questId:'cisco',start:540,end:570};assert(L.blockOK(b));life.blocks.push(b);assert(L.conflicts(life.blocks,{...b,id:'b2',start:560,end:600}));assert(!L.conflicts(life.blocks,{...b,id:'b2',start:570,end:600}));assert(!L.blockOK({...b,end:500}));assert(!L.blockOK({...b,date:'2027-02-30'}));assert.equal(L.parseTime('08:05'),485);assert.equal(L.formatTime(780),'1:00 PM');assert.equal(L.remaining({minutes:25,remaining:1000,endsAt:null}),1000);
+const now=Date.now();life.focus.active={id:'focus1',title:'Cisco',minutes:25,startedAt:now,remaining:1500000,endsAt:now+1500000};assert.equal(L.completeFocus(life,now,day),null);assert.equal(L.completeFocus(life,now+1500000,day).xp,15);assert.equal(L.completeFocus(life,now+1500001,day),null);
+life.training[day]={type:'push',checked:[0,1,2,3,4],weights:{0:'10 kg'},finished:true};life.checkins[day]={energy:3,mood:4,health:2,willpower:5};assert.deepEqual(L.normalize(JSON.parse(JSON.stringify(life))),life);
+assert.equal(L.normalize({...life,training:{[day]:{type:'push',checked:[100],finished:true}}}).training[day].finished,false);
+assert.equal(L.normalize({...life,checkins:{[day]:{energy:99,mood:4,health:2,willpower:5}}}).checkins[day],undefined);
+console.log('PASS: split, date validation, nonoverlapping blocks, timer XP, validation and backup roundtrip.');

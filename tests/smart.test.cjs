@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),S=require('../dist/smart-core.js'),C=require('../dist/core.js'),L=require('../dist/life-core.js');
+const start='2027-01-01',days=Array.from({length:7},(_,i)=>({date:C.addDays(start,i),questId:'read'}));const t='2027-01-09',miss='2027-01-08';
+assert.deepEqual(S.restStats(days,[],t),{balance:1,earned:1,used:[],streak:0,longest:7});
+assert.equal(S.canUsePass(days,[],miss,t),true);assert.equal(S.canUsePass(days,[],t,t),false);assert.equal(S.canUsePass(days,[],start,t),false);
+assert.deepEqual(S.restStats(days,[miss],t),{balance:0,earned:1,used:[miss],streak:8,longest:8});
+assert.equal(S.canUsePass(days,[miss],miss,t),false);assert.equal(S.restStats(days.slice(1),[miss],t).used.length,0);
+assert.equal(S.restStats([...days,{date:miss,questId:'read'}],[miss],t).balance,1);
+const state=C.fresh();state.life=L.fresh();state.smart=S.fresh();state.quests.push({id:'late',name:'Late',category:'Personal',frequency:'once',date:start,target:1,xp:5});assert.deepEqual(S.overdue(state.quests,state.logs,t).map(q=>q.id),['late']);C.toggle(state,'late',start,t);assert.equal(S.overdue(state.quests,state.logs,t).length,0);
+const g={id:'g',title:'Run 10 km',metric:'manual',unit:'km',target:10,start,deadline:'2027-02-01',questId:null,entries:[{id:'a',date:start,amount:3},{id:'b',date:t,amount:1.5}]};assert.equal(S.goalProgress(g,state,t),4.5);
+state.life.focus.sessions.push({id:'f',date:t,title:'Study',minutes:25,xp:0,questId:'cisco'});assert.equal(L.normalize(state.life).focus.sessions.length,1);assert.equal(S.goalProgress({...g,metric:'focus'},state,t),25/60);assert.equal(S.goalProgress({...g,metric:'quest',questId:'late'},state,t),1);
+state.smart.goals.push(g);state.smart.passes.push(miss);state.smart.reviews[start]={wins:'Good week',friction:'Time',priorities:'Study',completed:true,step:2};assert.deepEqual(S.normalize(JSON.parse(JSON.stringify(state.smart))),state.smart);
+assert.equal(S.goalOK({...g,target:0}),false);assert.equal(S.normalize({...state.smart,goals:[{...g,entries:[{id:'x',date:t,amount:-10}]}]}).goals[0].entries.length,0);
+console.log('PASS: rest pass earning/spending/reversal, overdue tasks, linked focus record, real goal aggregates, review and backup validation.');

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="A personal 2027 quest log: turn your daily habits, study, training and goals into progress.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Questlog 2027">
+<meta property="og:description" content="Your life, one quest at a time. A personal RPG-inspired planner.">
+<meta property="og:image" content="https://ric876-svg.github.io/questlog-2027/dist/assets/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Questlog 2027 | Life Planner</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="appearance.css"><link rel="stylesheet" href="life.css"><link rel="stylesheet" href="smart.css"><link rel="stylesheet" href="avatar.css"><script src="appearance.js"></script><script defer src="core.js"></script><script defer src="life-core.js"></script><script defer src="life-ui.js"></script><script defer src="smart-core.js"></script><script defer src="smart-ui.js"></script><script defer src="avatar.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#dashboard">Skip to dashboard</a>
+<header class="topbar">
+  <a class="brand" href="#dashboard" aria-label="Questlog dashboard"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3 29 10v12L16 29 3 22V10z" stroke="currentColor" stroke-width="1.6"/><path d="m11 20 5-10 5 10M13 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>QUESTLOG<span>.</span></b><small>PERSONAL OPERATING SYSTEM</small></span></a>
+  <nav class="top-nav" aria-label="Planner navigation"><div class="tabs" role="group" aria-label="Planner view"><button type="button" data-view="day" aria-pressed="true">Day</button><button type="button" data-view="week" aria-pressed="false">Week</button><button type="button" data-view="year" aria-pressed="false">Year</button><button type="button" data-view="calendar" aria-pressed="false">Calendar</button><button type="button" data-view="workouts" aria-pressed="false">Workouts</button><button type="button" data-view="focus" aria-pressed="false">Focus</button><button type="button" data-view="awards" aria-pressed="false">Awards</button><button type="button" data-view="goals" aria-pressed="false">Goals</button></div></nav><div class="top-actions"><button id="theme-toggle" class="icon-button theme-button" type="button" aria-label="Switch to light mode" title="Switch to light mode"><span class="moon" aria-hidden="true">&#9790;</span><span class="sun" aria-hidden="true">&#9788;</span></button><span class="local-tag"><span aria-hidden="true">●</span> Device only</span><button type="button" class="button ghost" data-action="export" aria-label="Export planner backup">Backup</button><button type="button" class="button primary" data-action="add">+ New quest</button></div>
+</header>
+<main class="shell" id="dashboard">
+  <section class="greeting-panel" id="greeting-panel" aria-labelledby="greeting-title" data-phase="night">
+    <svg class="greeting-landscape" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1"><stop class="sky-top" stop-color="var(--sky-top)"/><stop offset=".6" stop-color="var(--sky-mid)"/><stop offset="1" stop-color="var(--sky-horizon)"/></linearGradient>
+        <radialGradient id="orbGlow"><stop stop-color="var(--orb)" stop-opacity=".72"/><stop offset=".4" stop-color="var(--orb)" stop-opacity=".19"/><stop offset="1" stop-color="var(--orb)" stop-opacity="0"/></radialGradient>
+        <linearGradient id="ridgeBack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--ridge-back)"/><stop offset="1" stop-color="var(--ridge-mid)"/></linearGradient>
+        <linearGradient id="ridgeFront" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--ridge-mid)"/><stop offset="1" stop-color="var(--ridge-front)"/></linearGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--sky-horizon)" stop-opacity=".55"/><stop offset="1" stop-color="var(--ridge-front)" stop-opacity=".9"/></linearGradient>
+      </defs>
+      <rect height="300" width="1200" fill="url(#heroSky)"/>
+      <g class="hero-stars" fill="#d4edf4"><circle cx="695" cy="43" r="1.1"/><circle cx="765" cy="63" r="1.5"/><circle cx="854" cy="29" r="1.4"/><circle cx="1020" cy="37" r="1.3"/><circle cx="1110" cy="84" r="1.8"/><circle cx="1159" cy="50" r="1"/><circle cx="967" cy="73" r="1"/><circle cx="606" cy="80" r=".9"/><circle cx="1139" cy="119" r=".8"/></g>
+      <g class="greeting-orb"><circle cx="990" cy="104" r="98" fill="url(#orbGlow)"/><circle cx="990" cy="104" r="31" fill="var(--orb)" opacity=".95"/><circle cx="1004" cy="93" r="30" fill="var(--sky-mid)" class="moon-cut"/></g>
+      <path d="M0 218 85 180 190 202 313 133 402 172 499 112 581 174 672 126 728 171 799 115 853 147 929 102 1016 160 1070 122 1200 174V300H0Z" fill="url(#ridgeBack)" opacity=".9"/>
+      <path d="M0 225 145 179 243 227 369 185 484 214 608 156 697 203 799 164 893 221 1019 181 1103 218 1200 178V300H0Z" fill="var(--ridge-mid)" opacity=".95"/>
+      <path d="M0 245Q230 215 409 239T748 234Q933 235 1200 210V300H0Z" fill="url(#water)"/>
+      <path d="M0 270Q130 232 253 254T511 260Q647 238 749 271T1200 252V300H0Z" fill="url(#ridgeFront)"/>
+      <path d="M895 239h194m-123 9h100m-146 8h68" stroke="var(--orb)" stroke-opacity=".24" stroke-width="2" stroke-linecap="round"/>
+      <g fill="var(--ridge-front)"><path d="m1143 229 16-33 16 33h-9l14 25h-13v34h-16v-34h-13l14-25z"/><path d="m1116 255 10-25 12 25h-7l10 17h-10v22h-10v-22h-10l10-17z"/><path d="m1085 262 9-22 10 22h-6l8 15h-8v17h-8v-17h-8l8-15z"/></g>
+    </svg>
+    <div class="greeting-inner">
+      <p class="greeting-kicker"><span id="greeting-date">Today</span><span class="greeting-season">Season 2027</span></p>
+      <h1 id="greeting-title">Welcome back, Player.</h1>
+      <p class="greeting-copy" id="greeting-copy">Every small win builds your next chapter.</p>
+      <div class="greeting-metrics">
+        <div class="greeting-progress">
+          <div class="greeting-progress-label"><span>Day elapsed</span><strong id="greeting-day-percent">0%</strong></div>
+          <div class="greeting-track" id="greeting-day-track" role="progressbar" aria-label="Day elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        </div>
+        <div class="greeting-progress">
+          <div class="greeting-progress-label"><span>Today's quests</span><strong id="greeting-quest-total">0 / 0</strong></div>
+          <div class="greeting-track" id="greeting-quest-track" role="progressbar" aria-label="Today's quest completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="layout">
+    <aside class="side">
+      <section class="panel profile" aria-labelledby="profile-title">
+        <div class="panel-top"><span class="eyebrow">PLAYER PROFILE</span><span class="level-badge" id="level-badge">LVL 01</span></div>
+        <div class="avatar-scene avatar-stage" id="avatar-stage" data-avatar="ronin"><img class="avatar-portrait" id="avatar-portrait" src="assets/ronin.webp" alt="Moonlit Ronin anime-style player portrait" decoding="async" width="627" height="627"><div class="avatar-ambient" aria-hidden="true"></div><div class="avatar-motes" aria-hidden="true"><i style="--x:10%;--y:75%;--delay:-1s"></i><i style="--x:84%;--y:73%;--delay:-2s"></i><i style="--x:91%;--y:56%;--delay:-3s"></i><i style="--x:25%;--y:86%;--delay:-4s"></i><i style="--x:74%;--y:90%;--delay:-.5s"></i><i style="--x:7%;--y:45%;--delay:-2.8s"></i></div><span class="avatar-caption" id="avatar-caption">MOONLIT RONIN</span><button class="choose-avatar" id="choose-avatar" type="button" aria-label="Choose player portrait">Avatar</button></div>
+        <div class="profile-name"><h2 id="profile-title">Player</h2><button class="icon-button" type="button" data-action="profile" aria-label="Edit player name">Edit</button></div>
+        <p class="muted profile-sub">Discipline over motivation.</p>
+        <div class="xp-label"><span>EXPERIENCE</span><b id="xp-total">0 / 100 XP</b></div>
+        <div class="xp-track" role="progressbar" aria-label="XP to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="xp-fill"></span></div>
+        <p class="micro" id="xp-next">100 XP to level 2</p><div id="rest-pass-info" aria-label="Rest passes"></div>
+        <div class="profile-stats"><div><span>STREAK</span><b id="streak">0 <small>days</small></b></div><div><span>QUESTS DONE</span><b id="done-all">0</b></div></div>
+      </section>
+      <section class="panel" id="daily-status" aria-label="Daily character status"></section><section class="panel stats" aria-labelledby="stats-title"><div class="panel-top"><h2 id="stats-title">Character stats</h2><span class="tag">SELECTED WEEK</span></div><div id="radar" class="radar"></div><div id="stat-bars"></div><p class="micro">Stats grow as you complete your scheduled quests.</p></section>
+    </aside>
+    <div class="main-column">
+      <section class="panel command" aria-labelledby="command-title">
+        <div class="panel-top command-head"><div><p class="eyebrow" id="context-label">DAY VIEW</p><h2 id="command-title">Today's quests</h2></div></div>
+        <div class="datebar"><button class="icon-button" type="button" data-action="prev" aria-label="Previous period">‹</button><div class="date-title" id="date-title"></div><button class="icon-button" type="button" data-action="next" aria-label="Next period">›</button><button type="button" class="button ghost mini" data-action="today">Today</button></div>
+        <div id="week-strip" class="week-strip" aria-label="Select a day"></div>
+        <div id="view-content" aria-live="polite"></div>
+      </section>
+      <section class="panel goals" aria-labelledby="goals-title"><div class="panel-top"><div><p class="eyebrow">LONG GAME</p><h2 id="goals-title">2027 mission board</h2></div><button class="button ghost mini" type="button" data-action="goals">Edit goals</button></div><div class="goal-grid" id="goal-grid"></div></section>
+      <section class="panel log" aria-labelledby="log-title"><div class="panel-top"><h2 id="log-title">Quest journal</h2><span class="tag">RECENT ACTIVITY</span></div><div id="history"></div></section>
+    </div>
+  </div>
+  <footer class="footnote"><span>QUESTLOG · SEASON 2027</span><span>Entries stay in this browser; export a backup before changing devices.</span><button type="button" class="button ghost mini" id="open-appearance">Colorway</button><button type="button" class="button ghost mini" data-action="restore">Restore backup</button></footer>
+</main>
+<dialog id="quest-dialog" aria-labelledby="dialog-title"><form id="quest-form"><header class="dialog-head"><h2 id="dialog-title">New quest</h2><button type="button" data-action="close-dialog" class="icon-button" aria-label="Close quest form">×</button></header><input type="hidden" id="quest-id"><label>Quest name<input id="quest-name" required maxlength="100" placeholder="e.g. 20-minute run"></label><label>Category<select id="quest-category"></select></label><div class="form-grid"><label>Frequency<select id="quest-frequency"><option value="daily">Daily</option><option value="weekly">Weekly target</option><option value="once">One-time</option></select></label><label>XP reward<input type="number" id="quest-xp" min="5" max="100" step="5" value="15" required></label></div><label id="weekly-field" hidden>Times per week<input type="number" id="quest-target" min="1" max="7" value="3"></label><label id="once-field" hidden>Due date<input type="date" id="quest-date"></label><p class="micro">XP is earned only when you complete a quest. Weekly targets can be checked once per day.</p><div class="dialog-actions"><button class="button ghost" type="button" data-action="close-dialog">Cancel</button><button class="button primary" type="submit">Save quest</button></div></form></dialog>
+<dialog id="goals-dialog" aria-labelledby="goals-dialog-title"><form id="goals-form"><header class="dialog-head"><h2 id="goals-dialog-title">Your 2027 goals</h2><button class="icon-button" type="button" data-action="close-goals" aria-label="Close goals form">×</button></header><div id="goals-fields"></div><div class="dialog-actions"><button class="button ghost" type="button" data-action="close-goals">Cancel</button><button type="submit" class="button primary">Save goals</button></div></form></dialog>
+<dialog id="profile-dialog" aria-labelledby="profile-dialog-title"><form id="profile-form"><header class="dialog-head"><h2 id="profile-dialog-title">Player profile</h2><button type="button" class="icon-button" data-action="close-profile" aria-label="Close player profile">×</button></header><label>Display name<input id="player-name" required maxlength="40"></label><div class="dialog-actions"><button class="button ghost" type="button" data-action="close-profile">Cancel</button><button class="button primary" type="submit">Save</button></div></form></dialog>
+<dialog id="remove-dialog" aria-labelledby="remove-title"><div class="dialog-head"><h2 id="remove-title">Remove quest?</h2><button type="button" class="icon-button" data-action="close-remove" aria-label="Close remove confirmation">×</button></div><p>It will disappear from your planner. Previous completions and earned XP will stay in your journal.</p><div class="dialog-actions"><button class="button ghost" type="button" data-action="close-remove">Keep quest</button><button class="button danger" type="button" data-action="confirm-remove">Remove</button></div></dialog>
+<dialog id="restore-dialog" aria-labelledby="restore-title"><form id="restore-form"><div class="dialog-head"><h2 id="restore-title">Restore a backup</h2><button type="button" class="icon-button" data-action="close-restore" aria-label="Close backup restore">×</button></div><p>This replaces the planner on this browser. Export your current planner first if you want to keep it.</p><label>Questlog JSON backup<input id="restore-file" type="file" accept=".json,application/json" required></label><p class="micro" id="restore-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button ghost" data-action="export">Backup current data</button><button type="submit" class="button primary">Restore backup</button></div></form></dialog>
+<dialog id="appearance-dialog" aria-labelledby="appearance-title"><div class="dialog-head"><h2 id="appearance-title">Choose your colorway</h2><button type="button" id="close-appearance" class="icon-button" aria-label="Close appearance">&#215;</button></div><p class="muted">Each palette works in light and dark mode.</p><div class="colorway-options" id="colorway-options"></div></dialog>
+<dialog id="avatar-dialog" aria-labelledby="avatar-dialog-title"><div class="dialog-head"><h2 id="avatar-dialog-title">Choose your character</h2><button type="button" id="close-avatar" class="icon-button" aria-label="Close avatar selection">×</button></div><p class="muted">Four original anime-inspired portraits. Equip your favorite.</p><div class="avatar-options" id="avatar-options"></div><label class="avatar-motion-setting"><input type="checkbox" id="avatar-motion" checked>Animate profile portrait</label><p class="micro">Idle breathing and energy effects respect reduced-motion settings.</p></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

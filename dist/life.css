@@ -1,0 +1,87 @@
+/* Midnight Violet, selected from the supplied visual reference. */
+:root[data-palette="midnight"]{--d-bg:#0d0b0e;--d-panel:#141116;--d-surface:#1d1922;--d-accent:#b178ff;--d-accent2:#e0b8ff;--d-muted:#c2b9cb;--l-bg:#f8f5fc;--l-surface:#f0eaf8;--l-ink:#30233e;--l-accent:#7022c5}
+[data-palette=midnight][data-mode=dark] body{background:radial-gradient(ellipse at 50% -30%,#34145550,transparent 55%),var(--bg)}
+[data-palette=midnight][data-mode=dark] .panel{background:linear-gradient(145deg,#1a1421,var(--panel) 65%);border-color:#32283b}
+[data-palette=midnight][data-mode=dark] .button.primary{color:#fff;background:linear-gradient(115deg,#7430db,#9346ed);border-color:#a65cf7;box-shadow:0 6px 22px #7d32e751}
+[data-palette=midnight][data-mode=dark] .top-nav .tabs::before{background:linear-gradient(125deg,#341666,#51219c);border-color:#8b43e9}
+[data-palette=midnight][data-mode=dark] .greeting-panel{--sky-top:#110c22;--sky-mid:#30204a;--sky-horizon:#8863a0;--orb:#cba5ff;--ridge-back:#392b55;--ridge-mid:#211a31;--ridge-front:#100d18}
+[data-palette=midnight][data-mode=dark] .greeting-panel::after{background:linear-gradient(90deg,#100b18ee,#161025cb 42%,#22142d25 80%,transparent)}
+[data-palette=midnight][data-mode=dark] .greeting-track span{background:linear-gradient(90deg,#8a38ef,#d3abff)}
+/* Seven tabs, one continuous sliding indicator with a two-row phone layout. */
+.topbar{flex-wrap:wrap;gap:.75rem 1rem}
+.top-nav{flex:1 1 auto;min-width:0}
+.top-nav .tabs{--tab-height:42px;--tab-cols:7;width:100%;min-width:0;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:var(--tab-height);gap:0;padding:4px}
+.top-nav .tabs button{min-width:0;padding:.45rem .5rem;font-size:.82rem;line-height:1.1}
+.top-nav .tabs::before{inset:4px auto auto 4px;width:calc((100% - 8px)/7);height:var(--tab-height);transform:translate3d(calc(var(--tab-index,0)*100%),0,0)}
+@media(max-width:1270px){.top-nav{order:3;flex:1 1 100%;width:100%}}
+@media(max-width:610px){.top-nav .tabs{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:44px;--tab-height:44px}.top-nav .tabs::before{width:calc((100% - 8px)/4);transform:translate3d(calc(var(--tab-col,0)*100%),calc(var(--tab-row,0)*100%),0)}.top-nav .tabs button{font-size:.80rem;padding:0 .2rem}.top-actions{order:2;flex:1 1 100%}}
+@media(min-width:1271px){.topbar{padding-inline:clamp(1rem,2vw,2rem);gap:.7rem}.top-nav{max-width:620px}.top-actions{gap:.4rem}.top-nav .tabs button{font-size:.82rem;padding:.35rem .35rem}.local-tag{display:none}}
+body[data-planner-view="calendar"] .greeting-panel,body[data-planner-view="workouts"] .greeting-panel,body[data-planner-view="focus"] .greeting-panel,body[data-planner-view="awards"] .greeting-panel{display:none}
+body[data-planner-view="focus"] .layout{grid-template-columns:minmax(0,1fr);max-width:900px;margin:auto}
+body[data-planner-view="focus"] .side{display:none}
+.life-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.life-actions .button{min-height:40px;white-space:nowrap}
+.status-meters{display:grid;gap:.8rem;margin:.75rem 0}
+.status-meter,.recap-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.32rem .55rem;align-items:center}
+.status-meter span,.recap-row span{font-size:.9rem;font-weight:650}
+.status-meter strong,.recap-row strong{font-size:.85rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.status-meter .progress-track,.recap-row .progress-track{grid-column:1/-1;height:7px}
+.timeline{display:grid;gap:.7rem;margin-top:.8rem}
+.time-block{display:grid;grid-template-columns:90px minmax(0,1fr);gap:.85rem;align-items:stretch}
+.time-mark{display:flex;flex-direction:column;justify-content:center;color:var(--accent);font-weight:750;font-size:.9rem;line-height:1.5;font-variant-numeric:tabular-nums}
+.time-mark small{color:var(--muted);font-size:.8rem;font-weight:550}
+.block-card{border-left:3px solid var(--accent);padding:.8rem .9rem;background:linear-gradient(115deg,var(--bright-surface),var(--surface));border-radius:11px;display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap;min-width:0}
+.block-card h3{overflow-wrap:anywhere;line-height:1.35}
+.planner-week,.workout-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.42rem;margin:.7rem 0 1rem}
+.week-summary{background:var(--surface);color:var(--text);border:1px solid transparent;padding:.65rem .45rem;border-radius:10px;text-align:left;min-width:0;display:grid;align-content:start;gap:.35rem;overflow-wrap:anywhere;min-height:93px}
+.week-summary.active{background:var(--bright-surface);border-color:var(--strong-line)}
+.week-summary strong{font-size:.86rem;color:var(--accent)}
+.week-summary span{font-size:.83rem;font-weight:700}
+.week-summary small{font-size:.76rem;color:var(--muted);line-height:1.35}
+.workout-hero{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;padding:1.25rem;background:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--accent) 19%,transparent),transparent 60%),var(--surface);border-radius:14px;border:1px solid var(--line)}
+.workout-hero h3{font-size:2rem;letter-spacing:-.045em;margin:.3rem 0}
+.workout-hero p:not(.eyebrow){color:var(--muted);margin-bottom:.8rem}
+.workout-hero .tag{display:inline-block}
+.workout-week .week-summary{min-height:105px}
+.exercise-list{display:grid;gap:.55rem}
+.exercise-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:.75rem;padding:.75rem;border-radius:11px;background:var(--surface);min-width:0}
+.exercise-row b{overflow-wrap:anywhere}
+.load-button{max-width:130px;overflow:hidden;text-overflow:ellipsis}
+.finish-row{justify-content:flex-end;margin-top:.9rem}
+.workout-note{margin-top:.9rem}
+.focus-stage{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,1fr);align-items:center;gap:1rem;padding:clamp(1rem,3vw,2rem);border-radius:18px;background:radial-gradient(ellipse at 25% 35%,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--panel) 70%);border:1px solid var(--line)}
+.focus-orbit{width:min(100%,290px);aspect-ratio:1;margin:auto;position:relative;display:grid;place-items:center}
+.focus-orbit svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.focus-orbit circle{fill:none;stroke-width:6;stroke-linecap:round}
+.orbit-track{stroke:var(--line)}
+.orbit-fill{stroke:var(--accent);stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--focus-progress,0));transition:stroke-dashoffset .2s linear}
+.focus-clock{position:relative;display:grid;justify-items:center;gap:.35rem}
+.focus-clock strong{font-size:clamp(2.4rem,6vw,3.5rem);letter-spacing:-.06em;font-variant-numeric:tabular-nums;font-feature-settings:"zero"}
+.focus-clock span{color:var(--accent);font-weight:750;letter-spacing:.06em;font-size:.85rem}
+.focus-controls{min-width:0;display:grid;gap:.75rem}
+.focus-controls form{display:grid;gap:.9rem}
+.focus-controls label{display:grid;gap:.35rem;font-size:.9rem;font-weight:700;color:var(--muted)}
+.focus-controls .life-actions{margin-top:.4rem}
+.badge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.achievement{display:grid;grid-template-columns:46px minmax(0,1fr);gap:.75rem;align-items:start;border-radius:12px;padding:.9rem;background:var(--surface);border:1px solid transparent;min-width:0}
+.badge-icon{border-radius:12px;color:var(--muted);background:var(--panel);font-size:1.65rem;display:grid;place-items:center;width:46px;height:46px}
+.achievement.unlocked{border-color:var(--strong-line);background:var(--bright-surface)}
+.achievement.unlocked .badge-icon{color:var(--accent);background:var(--panel);box-shadow:0 0 16px color-mix(in srgb,var(--accent) 23%,transparent)}
+.achievement b{display:block;font-size:1rem}
+.badge-progress{font-size:.82rem;font-weight:700;color:var(--accent);margin:.4rem 0}
+.recap-rows{display:grid;gap:.7rem}
+.recap-extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:1rem}
+.recap-extra>div{background:var(--surface);padding:.7rem;border-radius:10px;display:grid;gap:.25rem;overflow-wrap:anywhere}
+.recap-extra strong{font-size:1.25rem;color:var(--accent)}
+.recap-extra span{font-size:.8rem;color:var(--muted)}
+.quick-life{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 1rem}
+@media(max-width:1050px){.planner-week,.workout-week{grid-template-columns:repeat(4,minmax(0,1fr))}.week-summary{min-height:76px}.workout-week .week-summary{min-height:84px}}
+@media(max-width:520px){.time-block{grid-template-columns:1fr;gap:.25rem}.time-mark{flex-direction:row;justify-content:flex-start;align-items:center;gap:.65rem}.block-card{padding:.7rem}.block-card .life-actions .button{font-size:.8rem;padding:.3rem .5rem}.workout-hero{padding:.9rem}.planner-week,.workout-week{grid-template-columns:repeat(2,minmax(0,1fr))}.exercise-row{grid-template-columns:38px minmax(0,1fr);gap:.5rem}.load-button{grid-column:2;justify-self:start;max-width:100%}.focus-stage{grid-template-columns:1fr}.focus-orbit{max-width:250px}.badge-grid{grid-template-columns:1fr}.quick-life .button{flex:1 1 auto}.metric b{overflow-wrap:anywhere}.recap-extra{gap:.35rem}.recap-extra>div{padding:.5rem}}
+@media(prefers-reduced-motion:reduce){.orbit-fill,.top-nav .tabs::before{transition:none!important}}
+
+/* Keep the composited tab indicator inside its grid cell, including its border. */
+.top-nav .tabs::before{box-sizing:border-box}.top-nav .tabs button:focus-visible{outline-offset:-3px}.top-nav .tabs button[aria-pressed=true]{color:var(--text)}
+
+/* Background shorthand in the theme resets the native select chevron geometry. */
+select{background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:2rem}
+[data-palette="midnight"] .greeting-season{border-color:#bb90f750;background:#291644a0;color:#e4ceff}
