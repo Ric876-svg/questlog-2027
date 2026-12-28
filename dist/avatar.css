@@ -1,4 +1,4 @@
-/* Black liquid-metal atmosphere. Neutral surfaces; palette colors are accents only. */
+/* True black atmosphere. Neutral surfaces; palette colors are accents only. */
 html[data-mode="dark"]{
  color-scheme:dark;--d-bg:#000;--d-panel:#0b0b0b;--d-surface:#151515;--d-muted:#c8c8c8;
  --bg:#000;--panel:#0b0b0b;--surface:#151515;--text:#fafafa;--muted:#c8c8c8;--sub:#b9b9b9;
@@ -7,8 +7,6 @@ html[data-mode="dark"]{
 }
 html[data-mode="dark"] body,html[data-palette="midnight"][data-mode="dark"] body{background:#000;isolation:isolate;position:relative}
 html[data-mode="light"] body{position:relative;isolation:isolate;background:#f6f6f7}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-size:cover;background-position:center 43%;background-repeat:no-repeat;background-image:linear-gradient(115deg,#0005,#0003 55%,#0004),url("assets/liquid-metal.webp")}
-html[data-mode="light"] body::before{background-image:linear-gradient(115deg,#fffffff2,#ffffffe6 60%,#fffffff0),url("assets/liquid-metal.webp")}
 html[data-mode="dark"] .topbar{background:#050505ed;border-color:#282828}
 html[data-mode="dark"] .panel,html[data-palette="midnight"][data-mode="dark"] .panel{background:linear-gradient(140deg,#0a0a0af0,#0b0b0bea);border-color:#303030;box-shadow:0 10px 28px #0007}
 html[data-mode="dark"] .metric{background:linear-gradient(145deg,#171717,#101010)}
@@ -23,7 +21,7 @@ html[data-mode="dark"] .greeting-season,html[data-palette="midnight"][data-mode=
 html[data-mode="dark"] .greeting-track span{background:linear-gradient(90deg,var(--accent),var(--accent2))}
 html[data-mode="dark"] .focus-stage,html[data-mode="dark"] .workout-hero,html[data-mode="dark"] .review-card{background:linear-gradient(135deg,#181818,#0e0e0e)}
 html[data-mode="dark"] .footnote{background:#080808b8;border:1px solid #292929;border-radius:12px;padding:.8rem}
-@media(max-width:600px){body::before{background-position:center center}.greeting-panel{min-height:250px}}
+@media(max-width:600px){.greeting-panel{min-height:250px}}
 /* Animated original anime portraits: transform and opacity only, no layout animation. */
 .avatar-scene.avatar-stage{height:auto;aspect-ratio:1.14;min-height:190px;position:relative;isolation:isolate;overflow:hidden;background:#000;border-color:#333}
 .avatar-stage .avatar-portrait{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 22%;transform:scale(1.015);image-rendering:auto;animation:avatarIdle 5.8s cubic-bezier(.4,0,.6,1) infinite;will-change:transform}

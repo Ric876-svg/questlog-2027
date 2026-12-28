@@ -20,10 +20,10 @@ Original RPG-inspired, device-local life planner. Static HTML, CSS and JavaScrip
 - Guided weekly review: actual totals, reflection and priorities; drafts survive reopening. Available in Awards and on Sunday's daily panel.
 - All new data stays in the same device-local backup. Test with node tests/smart.test.cjs.
 
-## Black liquid-metal profile update
+## True-black profile update
 - Four original anime-inspired character portraits with Moonlit Ronin selected by default. Equip another portrait from the Avatar button.
 - Smooth idle pose movement and aura particles, with motion switch and reduced-motion respect.
-- Full-black dark mode with a static, optimized liquid-metal wallpaper and translucent black surfaces.
+- Full-black dark mode with clean neutral surfaces and the selected accent colorway.
 - All avatar preferences are included in device-local backups; no user progress or backup data is part of the repository.
 
 ## GitHub Pages
